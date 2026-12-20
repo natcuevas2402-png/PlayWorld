@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayWorld | Arcade Retro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🕹️ PLAY<span>WORLD</span></h1>
+    <p>EL UNIVERSO DE LOS VIDEOJUEGOS</p>
+</header>
+
+<nav>
+    <button onclick="filtrar('Todos')">Inicio</button>
+    <button onclick="filtrar('Carreras')">Carreras</button>
+    <button onclick="filtrar('Acción')">Acción</button>
+    <button onclick="filtrar('Deportes')">Deportes</button>
+    <button onclick="filtrar('Puzzle')">Puzzle</button>
+    <button onclick="filtrar('Arcade')">Arcade</button>
+</nav>
+
+<main>
+
+    <section class="hero">
+        <h2>¡BIENVENIDO A PLAYWORLD!</h2>
+        <p>Descubre nuevos mundos y supera todos los desafíos.</p>
+        <span>INSERT COIN TO PLAY</span>
+    </section>
+
+    <section class="busqueda">
+        <input
+            type="text"
+            id="buscador"
+            placeholder="Buscar videojuegos..."
+            oninput="buscarJuegos()">
+    </section>
+
+    <h2 class="titulo">🎮 EXPLORA LOS JUEGOS</h2>
+
+    <section id="juegos" class="grid-juegos"></section>
+
+    <section id="zonaJuego" class="zona-juego">
+        <button onclick="cerrarJuego()">⬅ VOLVER</button>
+        <h2 id="nombreJuego">Juego</h2>
+        <div id="contenidoJuego"></div>
+    </section>
+
+</main>
+
+<footer>
+    <h2>PLAYWORLD</h2>
+    <p>Una aventura comienza con un solo clic.</p>
+    <p>© 2026 PlayWorld</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
